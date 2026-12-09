@@ -50,7 +50,7 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
 
 ## Dokumentacija
 
-- [ ] T9 - ADR-0011
+- [x] T9 - ADR-0011
   - Datoteke: `docs/adr/0011-odsotnosti-v-locenih-zbirki.md` (nova, po `adr-template.md`)
   - Vsebina: možnosti »zbirka `absences`« (izbrana) in »vgnezden seznam v `hairdressers`« (kot ADR-0007), utemeljitev in posledice po `plan.md`. Obstoječi ADR-ji se ne urejajo.
   - Preverjanje: pregled; oblika (okvir, razdelki) je enaka kot v ADR-0009 in ADR-0010.
