@@ -100,6 +100,7 @@ Projekt je pripravljen za delo s kodirnim agentom **Claude Code**.
 ### Namestitev
 
 1. Namestite Claude Code po navodilih na https://code.claude.com/docs in se prijavite.
+2. Iz korenske mape repozitorija zaženite `claude`. Za strežnik GitHub MCP nastavite osebni žeton v spremenljivki okolja `GITHUB_PAT`. V Windows-u uporabite `setx GITHUB_PAT "<žeton>"` in nato odprite nov terminal.
 
 ### Datoteke za agenta
 
