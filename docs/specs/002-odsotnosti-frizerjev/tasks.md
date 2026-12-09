@@ -38,7 +38,7 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
 
 ## Frontend
 
-- [ ] T7 - tip API
+- [x] T7 - tip API
   - Datoteke: `frontend/src/api.ts`
   - Vsebina: `Absence { id, startDate, endDate, reason, deletable }`.
   - Preverjanje: `npm run build`.
