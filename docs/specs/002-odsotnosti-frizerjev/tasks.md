@@ -19,7 +19,7 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
   - Vsebina: `absentHairdresserIds(hairdresserIds, day, session?)` vrne `Set<string>` frizerjev, ki so na dan odsotni (poizvedba `startDate <= dateKey <= endDate` po `toDateKey(day)`); `freeSlots` jo pokliče z istim `session` in frizerje v množici preskoči. `workingIntervalsFor` in `services/booking.ts` ostaneta nespremenjena.
   - Preverjanje: lint in testi uspejo; ročno po T5 (ali z odsotnostjo, vneseno v bazo): `GET /api/booking/slots?date=…` za dan odsotnosti vrne `[]`, pri »Kdorkoli prost« ostanejo ure drugih frizerjev; `POST /api/appointments` za ta dan vrne 409 `SLOT_TAKEN`.
 
-- [ ] T4 - dan odsotnosti je »prosto«, ne »polno«
+- [x] T4 - dan odsotnosti je »prosto«, ne »polno«
   - Datoteke: `backend/src/routes/booking.ts`
   - Vsebina: v `/days` je `working` false tudi takrat, ko so vsi frizerji na dan odsotni (uporabi `absentHairdresserIds` iz T3).
   - Preverjanje: lint in testi uspejo; ročno: `GET /api/booking/days` za dan odsotnosti vrne `working: false` in `slots: 0`; ko je odsoten samo eden od dveh frizerjev, je `working` true.

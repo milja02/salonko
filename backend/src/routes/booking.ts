@@ -9,7 +9,13 @@ import { addDays, parseDateKey, toDateKey } from '../lib/time';
 import { minutesToTime } from '../lib/slots';
 import { dateString, objectId } from '../lib/validation';
 import { optionalAuth } from '../middleware/auth';
-import { bookableHairdressers, freeSlots, workingIntervalsFor, type BookableHairdresser } from '../services/availability';
+import {
+  absentHairdresserIds,
+  bookableHairdressers,
+  freeSlots,
+  workingIntervalsFor,
+  type BookableHairdresser,
+} from '../services/availability';
 
 // Podatki za čarovnik za rezervacijo (US-07). Javno: gost vidi proste termine,
 // za potrditev rezervacije (POST /api/appointments) pa se mora prijaviti (US-07, kriterij 6).
@@ -96,8 +102,12 @@ bookingRouter.get(
     for (let i = 0; i < count; i++) {
       const day = addDays(from, i);
       const slots = await freeSlots({ ...ctx, day });
-      // »working«: vsaj en frizer ta dan dela (sicer je dan »prosto«, ne »polno«)
-      const working = ctx.hairdressers.some((h) => workingIntervalsFor(h, day).length > 0);
+      // »working«: vsaj en frizer ta dan dela in ni odsoten (sicer je dan »prosto«, ne »polno«)
+      const absent = await absentHairdresserIds(
+        ctx.hairdressers.map((h) => h._id),
+        day,
+      );
+      const working = ctx.hairdressers.some((h) => !absent.has(String(h._id)) && workingIntervalsFor(h, day).length > 0);
       days.push({ date: toDateKey(day), working, slots: slots.length });
     }
     res.json(days);
