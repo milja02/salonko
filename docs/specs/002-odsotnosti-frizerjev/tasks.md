@@ -31,7 +31,7 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
   - Vsebina: router `hairdresserAbsencesRouter` z `requireAuth` in `requireRole('HAIRDRESSER')`, montiran pod `/api/hairdresser/absences` pred `/api/hairdresser`. `GET /` vrne `{ id, startDate, endDate, reason, deletable }` po `startDate` padajoče. `POST /` validira z Zod (`dateString`, razlog `trim().min(1, 'Vnesite razlog').max(100)`, `startDate <= endDate`, `startDate >= danes`) in v `session.withTransaction` preveri potrjene termine v obdobju (409 z `conflictMessage`), prekrivanje z drugo odsotnostjo (409 »V tem času že imate vnesen prosti dan«), shrani odsotnost in poveča `bookingVersion` frizerja.
   - Preverjanje: lint in testi uspejo; ročno kot `nina@salonko.si`: veljaven vnos vrne 201; prazen razlog, končni datum pred začetnim in začetni datum v preteklosti vrnejo 400 s slovenskim sporočilom; dan z obstoječim potrjenim terminom vrne 409 z naštetimi termini in brez novega zapisa; preklican termin ne povzroči konflikta; prekrivajoča odsotnost vrne 409; stranka dobi 403; pregled kode: `find` terminov, `create` in `$inc bookingVersion` imajo `{ session }`.
 
-- [ ] T6 - brisanje odsotnosti (kriterij 4)
+- [x] T6 - brisanje odsotnosti (kriterij 4)
   - Datoteke: `backend/src/routes/hairdresserAbsences.ts`
   - Vsebina: `DELETE /:id`: `objectId.parse`; ni zadetka 404; tuja odsotnost 403; `!isDeletable(...)` 409 »Pretekle odsotnosti ni mogoče izbrisati«; sicer `deleteOne` in 204.
   - Preverjanje: lint in testi uspejo; ročno: prihodnja in trenutno potekajoča odsotnost se izbrišeta (204) in dnevi so spet prosti; pretekla vrne 409 in ostane v seznamu (v bazo jo je treba vnesti ročno, ker je API ne sprejme); tuja odsotnost 403; neveljaven id 400; neobstoječ id 404.

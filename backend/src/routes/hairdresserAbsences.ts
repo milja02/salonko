@@ -8,7 +8,7 @@ import { absenceRange, conflictMessage, isDeletable, rangesOverlap } from '../li
 import { currentHairdresser } from '../lib/current';
 import { asyncHandler, HttpError } from '../lib/errors';
 import { parseDateKey, toDateKey } from '../lib/time';
-import { dateString } from '../lib/validation';
+import { dateString, objectId } from '../lib/validation';
 import { requireAuth, requireRole } from '../middleware/auth';
 
 export const hairdresserAbsencesRouter = Router();
@@ -108,5 +108,22 @@ hairdresserAbsencesRouter.post(
     } finally {
       await session.endSession();
     }
+  }),
+);
+
+// US-16, kriterij 4: izbrišeš lahko samo odsotnost, ki se še ni končala; pretekle ostanejo kot zgodovina
+hairdresserAbsencesRouter.delete(
+  '/:id',
+  asyncHandler(async (req, res) => {
+    const id = objectId.parse(req.params.id);
+    const hairdresser = await currentHairdresser(req);
+    const absence = await Absence.findById(id);
+    if (!absence) throw new HttpError(404, 'Odsotnost ne obstaja');
+    if (String(absence.hairdresserId) !== String(hairdresser._id)) throw new HttpError(403, 'Dostop ni dovoljen');
+    if (!isDeletable(absence, toDateKey(new Date()))) {
+      throw new HttpError(409, 'Pretekle odsotnosti ni mogoče izbrisati');
+    }
+    await absence.deleteOne();
+    res.status(204).end();
   }),
 );
