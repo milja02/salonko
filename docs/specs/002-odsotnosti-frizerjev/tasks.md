@@ -55,7 +55,7 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
   - Vsebina: možnosti »zbirka `absences`« (izbrana) in »vgnezden seznam v `hairdressers`« (kot ADR-0007), utemeljitev in posledice po `plan.md`. Obstoječi ADR-ji se ne urejajo.
   - Preverjanje: pregled; oblika (okvir, razdelki) je enaka kot v ADR-0009 in ADR-0010.
 
-- [ ] T10 - podatkovni model
+- [x] T10 - podatkovni model
   - Datoteke: `docs/03-podatkovni-model.md`
   - Vsebina: zbirka `absences`, povezava `hairdressers – absences` (1 : N) in razred v diagramu.
   - Preverjanje: pregled; polja ustrezajo `Absence.ts`.
