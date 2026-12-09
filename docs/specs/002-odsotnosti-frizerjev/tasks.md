@@ -9,7 +9,7 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
   - Vsebina: `DateRange`, `isAbsentOn`, `absenceRange` (uporabi `parseDateKey` in `addDays` iz `lib/time.ts`), `rangesOverlap`, `isDeletable`, `conflictMessage`.
   - Preverjanje: `npm test -w backend`; testi pokrivajo primere iz razdelka »Testi« v `plan.md`: `isAbsentOn` (pred začetkom, prvi, vmesni, zadnji dan, po koncu, enodnevna, več odsotnosti, prazen seznam), `absenceRange` (čez mejo meseca in leta), `rangesOverlap` (sosednja razpona se prekrivata, dan narazen ne), `isDeletable` (včeraj, danes, prihodnost), `conflictMessage` (čas, stranka, storitev).
 
-- [ ] T2 - model `Absence` (potrjeno za zaščiteno pot `backend/src/models/`)
+- [x] T2 - model `Absence` (potrjeno za zaščiteno pot `backend/src/models/`)
   - Datoteke: `backend/src/models/Absence.ts` (nova)
   - Vsebina: polja `hairdresserId`, `startDate`, `endDate` (niza `LLLL-MM-DD`), `reason`, `createdAt` (`timestamps: { createdAt: true, updatedAt: false }`); indeks `{ hairdresserId: 1, startDate: 1 }`; zbirka `absences`. Obstoječi modeli se ne spreminjajo.
   - Preverjanje: `npm run lint`; `npm run build -w backend` (tipi); pregled kode: shema ustreza razdelku »Podatkovni model« v `plan.md`.
