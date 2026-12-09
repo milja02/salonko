@@ -26,7 +26,7 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
 
 ## Zaledje: poti
 
-- [ ] T5 - seznam in vnos odsotnosti (kriterija 1 in 3)
+- [x] T5 - seznam in vnos odsotnosti (kriterija 1 in 3)
   - Datoteke: `backend/src/routes/hairdresserAbsences.ts` (nova), `backend/src/app.ts`
   - Vsebina: router `hairdresserAbsencesRouter` z `requireAuth` in `requireRole('HAIRDRESSER')`, montiran pod `/api/hairdresser/absences` pred `/api/hairdresser`. `GET /` vrne `{ id, startDate, endDate, reason, deletable }` po `startDate` padajoče. `POST /` validira z Zod (`dateString`, razlog `trim().min(1, 'Vnesite razlog').max(100)`, `startDate <= endDate`, `startDate >= danes`) in v `session.withTransaction` preveri potrjene termine v obdobju (409 z `conflictMessage`), prekrivanje z drugo odsotnostjo (409 »V tem času že imate vnesen prosti dan«), shrani odsotnost in poveča `bookingVersion` frizerja.
   - Preverjanje: lint in testi uspejo; ročno kot `nina@salonko.si`: veljaven vnos vrne 201; prazen razlog, končni datum pred začetnim in začetni datum v preteklosti vrnejo 400 s slovenskim sporočilom; dan z obstoječim potrjenim terminom vrne 409 z naštetimi termini in brez novega zapisa; preklican termin ne povzroči konflikta; prekrivajoča odsotnost vrne 409; stranka dobi 403; pregled kode: `find` terminov, `create` in `$inc bookingVersion` imajo `{ session }`.
