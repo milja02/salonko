@@ -70,7 +70,7 @@ docs/                 projektna dokumentacija
 - Cene se shranjujejo v centih (celo število). Datumi so v lokalnem času, termini gredo po mreži 15 minut.
 - Zapisi, ki spreminjajo več dokumentov, uporabljajo MongoDB transakcijo (glej `routes/hairdresser.ts`).
 - Frontend: API kliči samo prek `api` v `api.ts` in tipe odgovorov dodaj tam. Uporabljaj komponente iz `components/ui.tsx`.
-- Komentarji samo tam, kjer razlog ni očiten. Navedi uporabniško zgodbo, npr. `// US-13, kriterij 1`.
+- Komentarji samo tam, kjer gre za kompromis, zaobilaznico ali tehnično odločitev, ki je koda sama ne pojasni. Ne opisuj, kaj koda dela.
 - Logiko, ki jo želiš testirati, daj v čisto funkcijo v `backend/src/lib/` in jo tam testiraj.
 
 ## Git
