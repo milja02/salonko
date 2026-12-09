@@ -43,7 +43,7 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
   - Vsebina: `Absence { id, startDate, endDate, reason, deletable }`.
   - Preverjanje: `npm run build`.
 
-- [ ] T8 - stran »Odsotnosti« (kriteriji 1, 3 in 4)
+- [x] T8 - stran »Odsotnosti« (kriteriji 1, 3 in 4)
   - Datoteke: `frontend/src/pages/hairdresser/AbsencesPage.tsx` (nova), `frontend/src/App.tsx`, `frontend/src/components/Layout.tsx`
   - Vsebina: obrazec (začetni datum, končni datum, razlog, »Dodaj odsotnost«) in tabela (Od, Do, Razlog, »Izbriši« samo pri `deletable`, z `window.confirm`). Napake (tudi 409 s seznamom terminov) in uspeh prikaže `Alert`. Pot `/absences` pod `RequireRole roles={['HAIRDRESSER']}`, povezava »Odsotnosti« v `LINKS.HAIRDRESSER`. Uporabi komponente iz `components/ui.tsx` in `api` iz `api.ts`.
   - Preverjanje: `npm run lint`, `npm run build`; ročno kot `nina@salonko.si`: vnos »Letni dopust« se pokaže v tabeli, konflikt prikaže termine v sporu, pretekla odsotnost nima gumba »Izbriši«, brisanje prihodnje deluje; kot stranka dnevi odsotnosti na »Rezervacija« niso izbirni in razloga ni nikjer.
