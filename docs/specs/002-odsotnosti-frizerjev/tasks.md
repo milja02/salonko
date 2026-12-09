@@ -60,11 +60,11 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
   - Vsebina: zbirka `absences`, povezava `hairdressers – absences` (1 : N) in razred v diagramu.
   - Preverjanje: pregled; polja ustrezajo `Absence.ts`.
 
-- [ ] T11 - zaključek funkcionalnosti
+- [x] T11 - zaključek funkcionalnosti
   - Datoteke: `docs/05-uporabniske-zgodbe.md`, `docs/07-pregled-projekta.md`
   - Vsebina: tabela stanja za US-16 in opomba o implementaciji.
   - Preverjanje: `npm run lint`, `npm test`, `npm run build` uspejo; vsi kriteriji iz tabele »Kriteriji in preverjanje« v `plan.md` so ročno preverjeni.
 
 ## Odstopanja od načrta
 
-Brez.
+Stran »Odsotnosti« ni bila preverjena v brskalniku (samo lint in build); API je bil preverjen s curl. Primer, ko je odsoten samo eden od več frizerjev (`working` ostane true), ni bil preverjen z resničnimi podatki.
