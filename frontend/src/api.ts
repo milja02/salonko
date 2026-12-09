@@ -158,3 +158,11 @@ export interface Catalog {
   services: (Service & { hairdressers: string[] })[];
   hairdressers: { id: string; name: string; services: string[] }[];
 }
+
+export interface Absence {
+  id: string;
+  startDate: string;
+  endDate: string;
+  reason: string;
+  deletable: boolean;
+}

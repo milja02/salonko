@@ -71,3 +71,14 @@ Specifikacija, načrt in naloge: `docs/specs/001-samodejna-blokada/`. Besedila v
 6. Obstoječi potrjeni termini ostanejo, stranka jih lahko prekliče.
 
 **Izvedba:** Meja 3 neprihodov in sporočilo sta v lib/noShows.ts, funkcija shouldBlock pa je pokrita z enotskim testom. Pri označitvi neprihoda zaledje v isti transakciji poveča noShowCount in po potrebi nastavi blocked. Poti za rezervacijo in prestavitev blokirani stranki vrneta 403, preklic pa ostane dovoljen. Odjemalec stanje prebere z GET /api/appointments/booking-status: na strani »Rezervacija« prikaže obvestilo in onemogoči potrditev, na strani »Moji termini« pa skrije gumb »Prestavi«. Nov router adminClients ponuja seznam strank in odblokiranje. Popravek neprihoda na strani »Neprihodi« zmanjša noShowCount, stranke pa ne odblokira.
+
+### US-16 – Odsotnosti frizerjev
+
+Specifikacija, načrt in naloge: `docs/specs/002-odsotnosti-frizerjev/`. Odločitev o novi zbirki je v ADR-0011.
+
+1. Frizer vnese odsotnost z začetnim datumom, končnim datumom in razlogom.
+2. Na dneve odsotnosti se proste začetne ure ne ponujajo.
+3. Odsotnost, ki se prekriva s potrjenimi termini, se ne shrani; sistem izpiše termine v sporu.
+4. Frizer lahko izbriše prihodnjo odsotnost, pretekle ostanejo.
+
+**Izvedba:** Odsotnosti so v zbirki absences, datuma sta niza LLLL-MM-DD. Čista logika (preverjanje dneva, prekrivanja, brisanja in sporočilo o terminih v sporu) je v lib/absences.ts in pokrita z enotskimi testi. Izračun prostih terminov v services/availability.ts frizerja na dan odsotnosti izpusti, ker isti izračun uporablja tudi rezervacijska transakcija, odsotnost velja za rezervacijo in prestavitev. Pot POST /api/hairdresser/absences v isti transakciji preveri potrjene termine in prekrivanje z drugo odsotnostjo, shrani odsotnost in poveča bookingVersion frizerja, da hkratna rezervacija ne zdrsne v odsotnost. Brisanje je dovoljeno za odsotnosti, ki se še niso končale. Frizer ima stran »Odsotnosti«, stranka razloga ne vidi, dan odsotnosti pa je na strani »Rezervacija« onemogočen.

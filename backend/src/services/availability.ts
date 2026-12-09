@@ -1,7 +1,8 @@
 import type { ClientSession, Types } from 'mongoose';
+import { Absence } from '../models/Absence';
 import { Appointment } from '../models/Appointment';
 import { Hairdresser } from '../models/Hairdresser';
-import { addDays, atMinutes, isoWeekday, toMinutes } from '../lib/time';
+import { addDays, atMinutes, isoWeekday, toDateKey, toMinutes } from '../lib/time';
 import { freeStartMinutes, type Interval } from '../lib/slots';
 
 type Id = Types.ObjectId | string;
@@ -59,6 +60,23 @@ export async function busyByHairdresser(
   return map;
 }
 
+/** Frizerji, ki so na izbrani dan odsotni (US-16). */
+export async function absentHairdresserIds(
+  hairdresserIds: Id[],
+  day: Date,
+  session?: ClientSession,
+): Promise<Set<string>> {
+  const dateKey = toDateKey(day);
+  const absences = await Absence.find({
+    hairdresserId: { $in: hairdresserIds },
+    startDate: { $lte: dateKey },
+    endDate: { $gte: dateKey },
+  })
+    .session(session ?? null)
+    .lean();
+  return new Set(absences.map((a) => String(a.hairdresserId)));
+}
+
 export function workingIntervalsFor(hairdresser: BookableHairdresser, day: Date): Interval[] {
   const weekday = isoWeekday(day);
   return hairdresser.workingHours
@@ -88,15 +106,15 @@ export async function freeSlots(options: {
   excludeAppointmentId?: Id;
 }) {
   const { hairdressers, day, durationMin, now = new Date(), session, excludeAppointmentId } = options;
-  const busy = await busyByHairdresser(
-    hairdressers.map((h) => h._id),
-    day,
-    { session, excludeAppointmentId },
-  );
+  const ids = hairdressers.map((h) => h._id);
+  // zaporedno: ena transakcijska seja ne podpira vzporednih operacij
+  const busy = await busyByHairdresser(ids, day, { session, excludeAppointmentId });
+  const absent = await absentHairdresserIds(ids, day, session);
   const minStart = minStartFor(day, now);
 
   const byMinute = new Map<number, string[]>();
   for (const h of hairdressers) {
+    if (absent.has(String(h._id))) continue;
     const minutes = freeStartMinutes({
       workingIntervals: workingIntervalsFor(h, day),
       busy: busy.get(String(h._id)) ?? [],

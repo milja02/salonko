@@ -191,6 +191,7 @@ Uporabniške zgodbe za vse načrtovane funkcionalnosti iz `02-funkcionalnosti-in
   2. Na dneve odsotnosti se proste začetne ure ne ponujajo, tudi če so v tedenskem delovnem času.
   3. Odsotnost, ki se prekriva s potrjenimi termini, se ne shrani; sistem izpiše termine, ki so v sporu.
   4. Frizer lahko izbriše prihodnjo odsotnost; pretekle odsotnosti se ohranijo.
+- **Opomba:** implementirano po `docs/specs/002-odsotnosti-frizerjev/`. Dodatne odločitve: začetni datum ne sme biti v preteklosti, prekrivanje z drugo odsotnostjo se zavrne, izbrisljiva je tudi odsotnost, ki trenutno poteka, razlog ima največ 100 znakov, stranka razloga ne vidi.
 
 ### US-17 – Ponovna rezervacija
 - **Funkcionalnost:** F13 Ponovna rezervacija

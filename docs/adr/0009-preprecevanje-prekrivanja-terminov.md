@@ -22,4 +22,4 @@ Izbrana možnost: »Transakcija, ki preveri prekrivanje, shrani termin in posodo
 ### Posledice
 
 * Dobro, ker dvojne rezervacije niso mogoče.
-* Slabo, ker transakcije zahtevajo, da MongoDB teče kot replica set, zato lokalni MongoDB teče kot replica set z enim vozliščem (ADR-0011).
+* Slabo, ker transakcije zahtevajo, da MongoDB teče kot replica set, zato lokalni MongoDB teče kot replica set z enim vozliščem (ADR-0003).

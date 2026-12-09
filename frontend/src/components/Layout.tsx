@@ -7,7 +7,10 @@ const LINKS: Record<Role, { to: string; label: string }[]> = {
     { to: '/booking', label: 'Rezervacija' },
     { to: '/my-appointments', label: 'Moji termini' },
   ],
-  HAIRDRESSER: [{ to: '/schedule', label: 'Moj urnik' }],
+  HAIRDRESSER: [
+    { to: '/schedule', label: 'Moj urnik' },
+    { to: '/absences', label: 'Odsotnosti' },
+  ],
   ADMIN: [
     { to: '/admin/hairdressers', label: 'Frizerji' },
     { to: '/admin/services', label: 'Storitve' },

@@ -79,6 +79,19 @@ Tedenski delovni čas frizerja, shranjen kot seznam v dokumentu frizerja.
 | cancellationReason | String                                                         |
 | createdAt          | Date                                                           |
 
+### Zbirka `absences` (odsotnosti)
+
+Prosti dnevi in dopust frizerja (US-16). Odsotnost velja za cele dni; na te dni se frizerju ne ponujajo prosti termini (ADR-0011).
+
+| Polje         | Tip                                                         |
+| ------------- | ----------------------------------------------------------- |
+| \_id          | ObjectId                                                    |
+| hairdresserId | ObjectId → `hairdressers`                                   |
+| startDate     | String `LLLL-MM-DD`                                         |
+| endDate       | String `LLLL-MM-DD` (vključno)                              |
+| reason        | String                                                      |
+| createdAt     | Date                                                        |
+
 ## Povezave
 
 | Povezava                    | Kardinalnost | Izvedba                                     |
@@ -90,6 +103,7 @@ Tedenski delovni čas frizerja, shranjen kot seznam v dokumentu frizerja.
 | services – appointments     | 1 : N        | referenca `appointments.serviceId`          |
 | hairdressers – services     | M : N        | seznam referenc `hairdressers.serviceIds`   |
 | hairdressers – WorkingHours | 1 : N        | vgnezden seznam `hairdressers.workingHours` |
+| hairdressers – absences     | 1 : N        | referenca `absences.hairdresserId`          |
 
 Administrator ima samo dokument v zbirki `users`.
 
@@ -142,11 +156,19 @@ classDiagram
         Date endsAt
         String status
     }
+    class absences {
+        ObjectId _id
+        ObjectId hairdresserId
+        String startDate
+        String endDate
+        String reason
+    }
     users <|-- clients
     users <|-- hairdressers
     hairdressers *-- "0..*" WorkingHours : vgnezdeno
     hairdressers "0..*" -- "0..*" services : opravlja
     clients "1" -- "0..*" appointments : rezervira
     hairdressers "1" -- "0..*" appointments : izvaja
+    hairdressers "1" -- "0..*" absences : je odsoten
     services "1" -- "0..*" appointments : je rezervirana v
 ```

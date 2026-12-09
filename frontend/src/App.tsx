@@ -9,6 +9,7 @@ import NoShowsPage from './pages/admin/NoShowsPage';
 import ClientsPage from './pages/admin/ClientsPage';
 import BookingPage from './pages/client/BookingPage';
 import MyAppointmentsPage from './pages/client/MyAppointmentsPage';
+import AbsencesPage from './pages/hairdresser/AbsencesPage';
 import SchedulePage from './pages/hairdresser/SchedulePage';
 
 function Home() {
@@ -36,6 +37,7 @@ export default function App() {
 
           <Route element={<RequireRole roles={['HAIRDRESSER']} />}>
             <Route path="/schedule" element={<SchedulePage />} />
+            <Route path="/absences" element={<AbsencesPage />} />
           </Route>
 
           <Route element={<RequireRole roles={['ADMIN']} />}>
