@@ -14,7 +14,7 @@ Vsaka naloga je en commit (`feat(US-16): ...`, `test(US-16): ...`, `docs(US-16):
   - Vsebina: polja `hairdresserId`, `startDate`, `endDate` (niza `LLLL-MM-DD`), `reason`, `createdAt` (`timestamps: { createdAt: true, updatedAt: false }`); indeks `{ hairdresserId: 1, startDate: 1 }`; zbirka `absences`. Obstoječi modeli se ne spreminjajo.
   - Preverjanje: `npm run lint`; `npm run build -w backend` (tipi); pregled kode: shema ustreza razdelku »Podatkovni model« v `plan.md`.
 
-- [ ] T3 - izračun prostih ur upošteva odsotnosti (kriterij 2)
+- [x] T3 - izračun prostih ur upošteva odsotnosti (kriterij 2)
   - Datoteke: `backend/src/services/availability.ts`
   - Vsebina: `absentHairdresserIds(hairdresserIds, day, session?)` vrne `Set<string>` frizerjev, ki so na dan odsotni (poizvedba `startDate <= dateKey <= endDate` po `toDateKey(day)`); `freeSlots` jo pokliče z istim `session` in frizerje v množici preskoči. `workingIntervalsFor` in `services/booking.ts` ostaneta nespremenjena.
   - Preverjanje: lint in testi uspejo; ročno po T5 (ali z odsotnostjo, vneseno v bazo): `GET /api/booking/slots?date=…` za dan odsotnosti vrne `[]`, pri »Kdorkoli prost« ostanejo ure drugih frizerjev; `POST /api/appointments` za ta dan vrne 409 `SLOT_TAKEN`.
