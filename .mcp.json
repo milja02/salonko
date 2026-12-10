@@ -6,6 +6,10 @@
       "headers": {
         "Authorization": "Bearer ${GITHUB_PAT}"
       }
+    },
+    "salonko": {
+      "command": "node",
+      "args": ["--import", "tsx", "mcp-server/src/index.ts"]
     }
   }
 }

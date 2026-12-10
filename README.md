@@ -111,7 +111,8 @@ Projekt je pripravljen za delo s kodirnim agentom **Claude Code**.
 | `.claude/settings.json` | dovoljeni, prepovedani in potrjeni ukazi ter kavelj (hook) za ESLint |
 | `.claude/hooks/lint-changed.mjs` | po vsaki agentovi spremembi zažene `eslint --fix` na spremenjeni datoteki |
 | `.claude/skills/` | ponovljivi postopki: `spec-workflow`, `add-api-endpoint` |
-| `.mcp.json` | strežnik GitHub MCP za pull requeste |
+| `.mcp.json` | strežnika MCP: `github` (pull requesti) in `salonko` (uporaba aplikacije) |
+| `mcp-server/` | lasten strežnik MCP za Salonko, navodila v `mcp-server/README.md` |
 | `docs/specs/` | specifikacije funkcionalnosti, razvitih z agentom (`spec.md`, `plan.md`, `tasks.md`) |
 
 ## Dokumentacija
