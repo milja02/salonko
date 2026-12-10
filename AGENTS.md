@@ -106,3 +106,10 @@ Ne spreminjaj teh stvari brez izrecne potrditve uporabnika:
 - `rm -rf`, `git push --force`, `git push -f`, `git reset --hard` in `git clean` so zavrnjeni.
 - `git push`, `npm install` in urejanje zaščitenih poti zgoraj najprej vprašajo uporabnika.
 - Hook zažene ESLint z `--fix` na vsaki datoteki, ki jo agent ureja (`.claude/hooks/lint-changed.mjs`). Če javi napake, jih popravi, preden nadaljuješ.
+
+## MCP strežniki
+
+Nastavljeni so v `.mcp.json`. Gesla in žetoni pridejo iz okoljskih spremenljivk, nikoli iz repozitorija.
+
+- `github`: težave in pull requesti. Potrebuje `GITHUB_PAT` v okolju.
+- `salonko`: uporablja tek Salonko API kot nalog agenta. Glej `mcp-server/README.md`. Pred uporabo zaženi backend. Kadar potrebuješ prave podatke iz aplikacije, uporabi ta strežnik namesto `curl`.
