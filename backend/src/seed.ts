@@ -49,7 +49,6 @@ async function main() {
     role: 'ADMIN',
   });
 
-
   await User.create({
     firstName: 'Agent',
     lastName: 'MCP',
@@ -57,7 +56,8 @@ async function main() {
     phone: '040 000 001',
     passwordHash,
     role: 'ADMIN',
-  })
+  });
+
   const hairdressers = [
     {
       firstName: 'Nina',
@@ -145,7 +145,7 @@ async function main() {
   console.log('Testni podatki so vneseni. Geslo za vse račune:', PASSWORD);
   console.log('  administrator: admin@salonko.si');
   console.log('  frizerji:      nina@salonko.si, marko@salonko.si, lea@salonko.si');
-  console.log(' agent (MCP): agent@salonko.si');
+  console.log('  agent (MCP):   agent@salonko.si');
   console.log('  stranka:       ana@primer.si');
 }
 

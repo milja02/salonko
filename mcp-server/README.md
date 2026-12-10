@@ -63,12 +63,4 @@ Agent prebere `salonko://data-model` in pokliče:
 3. `list_hairdressers`, da najde Markov id
 4. `find_free_slots` z id-jem storitve, Markovim id-jem in jutrišnjim datumom
 
-Nova cena je nato vidna na strani »Storitve« in v čarobnjaku za rezervacijo.
-
-## Testi
-
-```bash
-npm test -w mcp-server
-```
-
-Testi povežejo MCP klijent s strežnikom v pomnilniku, backend pa zamenjajo z lažnim `fetch`-em. Tako preverjajo registracijo orodij, proveru vhoda, prijavo, ponovno prijavo in zahteve, ki gredo na API.
+Nova cena je nato vidna na strani »Storitve« in v čarovniku za rezervacijo.
