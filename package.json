@@ -3,14 +3,16 @@
   "private": true,
   "workspaces": [
     "backend",
-    "frontend"
+    "frontend",
+    "mcp-server"
   ],
   "scripts": {
     "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
     "db:seed": "npm run seed -w backend",
     "test": "npm test --workspaces",
     "lint": "eslint .",
-    "build": "npm run build --workspaces"
+    "build": "npm run build --workspaces",
+    "mcp": "npm start -w mcp-server"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

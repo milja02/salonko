@@ -13,7 +13,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['backend/**/*.ts', '.claude/**/*.mjs'],
+    files: ['backend/**/*.ts', '.claude/**/*.mjs', 'mcp-server/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
   {
