@@ -6,6 +6,7 @@
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
     "seed": "tsx src/seed.ts",
+    "agent:create": "tsx src/createAgentAccount.ts",
     "test": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --target=node22 --outfile=dist/index.cjs"

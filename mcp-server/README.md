@@ -33,6 +33,18 @@ in vsakemu zahtevu pošlje piškotek `token`, ki ga vrne prijava. Ko piškotek p
 
 Za samostojen zagon strežnika uporabi `npm run mcp`.
 
+### Uporaba z nameščeno aplikacijo
+
+Strežnik lahko kliče tudi nameščeno zaledje. Ker seed na produkcijski bazi izbriše vse podatke, račun agenta tam ustvari skripta, ki doda ali posodobi samo ta račun:
+
+```powershell
+$env:MONGODB_URI = "<povezava do MongoDB Atlas>"
+$env:AGENT_PASSWORD = "<močno geslo z vsaj 12 znaki>"
+npm run agent:create -w backend
+```
+
+Nato v `mcp-server/.env` nastavi `SALONKO_API_URL=https://salonko.netlify.app` in isto geslo v `SALONKO_PASSWORD`.
+
 ## Orodja
 
 | Orodje | Vrsta | Vhod | Kaj naredi |
