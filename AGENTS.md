@@ -5,7 +5,7 @@ Pred vsako nalogo preberi to datoteko. Spremembe naj bodo majhne in osredotočen
 
 ## Ukazi
 
-Vse zaženi iz korena repozitorija (npm workspaces: `backend`, `frontend`).
+Vse zaženi iz korena repozitorija (npm workspaces: `backend`, `frontend`, `mcp-server`).
 
 | Naloga                      | Ukaz                   |
 | --------------------------- | ---------------------- |
@@ -18,6 +18,7 @@ Vse zaženi iz korena repozitorija (npm workspaces: `backend`, `frontend`).
 | Testi                       | `npm test`             |
 | Samo backend testi          | `npm test -w backend`  |
 | Samo frontend testi         | `npm test -w frontend` |
+| Zagon strežnika MCP         | `npm run mcp`          |
 | Preverjanje tipov in build  | `npm run build`        |
 
 - Backend teče na http://localhost:3000, frontend na http://localhost:5173
@@ -41,6 +42,7 @@ frontend/src/
   pages/<role>/       ena stran za vsak zaslon (admin, client, hairdresser)
   components/ui.tsx   skupne UI komponente (Button, Panel, Alert, PageTitle ...)
   format.ts           oblikovanje datuma, časa in cene
+mcp-server/           strežnik MCP, prek katerega agent uporablja API Salonko
 docs/                 projektna dokumentacija
 .claude/              nastavitve agenta, hookovi in skilli
 ```
@@ -112,4 +114,4 @@ Ne spreminjaj teh stvari brez izrecne potrditve uporabnika:
 Nastavljeni so v `.mcp.json`. Gesla in žetoni pridejo iz okoljskih spremenljivk, nikoli iz repozitorija.
 
 - `github`: težave in pull requesti. Potrebuje `GITHUB_PAT` v okolju.
-- `salonko`: uporablja tek Salonko API kot nalog agenta. Glej `mcp-server/README.md`. Pred uporabo zaženi backend. Kadar potrebuješ prave podatke iz aplikacije, uporabi ta strežnik namesto `curl`.
+- `salonko`: uporablja zagnani API Salonko z računom agenta. Glej `mcp-server/README.md`. Pred uporabo zaženi backend. Kadar potrebuješ prave podatke iz aplikacije, uporabi ta strežnik namesto `curl`.
